@@ -78,8 +78,8 @@ If you use kuka_infra, please cite it ([CITATION.cff](CITATION.cff)):
 
 ```bibtex
 @software{kuka_infra2026,
-  title  = {kuka\_infra: Real-Robot Infrastructure for the KUKA LBR iiwa 7 R800 + Robotiq 2F-85 Cell},
-  author = {{The CLab Authors}},
+  title  = {kuka\_infra},
+  author = {Zhou, Zhiqiang},
   year   = {2026},
   url    = {https://github.com/emoPointer/kuka_infra}
 }
