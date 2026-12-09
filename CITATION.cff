@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use kuka_infra, please cite it as below."
+title: "kuka_infra: real-robot infrastructure for the KUKA LBR iiwa 7 R800 + Robotiq 2F-85 cell"
+authors:
+  - name: "The CLab Authors"
+type: software
+license: BSD-3-Clause
+repository-code: "https://github.com/emoPointer/kuka_infra"
+version: "1.0.0"
+date-released: "2026-12-09"
+keywords:
+  - robotics
+  - KUKA iiwa
+  - FRI
+  - impedance control
+  - calibration
+  - system identification

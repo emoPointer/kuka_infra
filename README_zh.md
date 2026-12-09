@@ -66,3 +66,14 @@ uv run deploy_policy --policy pi05 --task square --dry-run
 | [docs/identification.md](docs/identification.md) | 负载、动力学、摩擦、延迟、转子惯量辨识 |
 | [java/README.md](java/README.md) | 控制柜上的 Sunrise 程序 |
 | [kuka_infra/data/README.md](kuka_infra/data/README.md) | 数据记录的来源，以及 CLab 里的副本 |
+
+## 许可
+
+BSD-3-Clause，见 [LICENSE](LICENSE)。`java/` 下的 Sunrise 程序来自
+[RobotLocomotion/drake-iiwa-driver](https://github.com/RobotLocomotion/drake-iiwa-driver)，保留其 BSD-3-Clause 许可，见
+[java/LICENSE](java/LICENSE)。
+
+## 引用
+
+如果用到 kuka_infra，请按 [CITATION.cff](CITATION.cff) 引用，BibTeX 见 [README.md](README.md#citation)。
+

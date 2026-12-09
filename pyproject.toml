@@ -10,6 +10,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kuka_infra"
 version = "1.0.0"
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "java/LICENSE"]
+authors = [{ name = "The CLab Authors" }]
 description = "Real-robot infrastructure of the KUKA LBR iiwa 7 R800 + Robotiq 2F-85 cell: FRI joint-impedance controller and safety guard, gripper, RealSense cameras, calibration, identification and policy deployment."
 readme = "README.md"
 # 3.11: the newest CPython with wheels of pyrealsense2 2.55.1, the SDK the cameras' firmware (5.16) is run with

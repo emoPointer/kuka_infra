@@ -65,3 +65,23 @@ Read [docs/safety.md](docs/safety.md) before running anything that moves the arm
 | [docs/identification.md](docs/identification.md) | payload, dynamics, friction, delay and rotor-inertia identification |
 | [java/README.md](java/README.md) | the Sunrise applications on the cabinet |
 | [kuka_infra/data/README.md](kuka_infra/data/README.md) | provenance of the data records and their copies in CLab |
+
+## Licence
+
+BSD-3-Clause, see [LICENSE](LICENSE). The Sunrise applications in `java/` come from
+[RobotLocomotion/drake-iiwa-driver](https://github.com/RobotLocomotion/drake-iiwa-driver) and keep their BSD-3-Clause
+licence, see [java/LICENSE](java/LICENSE).
+
+## Citation
+
+If you use kuka_infra, please cite it ([CITATION.cff](CITATION.cff)):
+
+```bibtex
+@software{kuka_infra2026,
+  title  = {kuka\_infra: Real-Robot Infrastructure for the KUKA LBR iiwa 7 R800 + Robotiq 2F-85 Cell},
+  author = {{The CLab Authors}},
+  year   = {2026},
+  url    = {https://github.com/emoPointer/kuka_infra}
+}
+```
+
