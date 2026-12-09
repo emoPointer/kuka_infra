@@ -1,0 +1,72 @@
+{
+ "name": "board_clip",
+ "T_flange_board_guess": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   -0.0875
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0,
+   0.0025
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.185
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "guard_points_flange_m": [
+  [
+   -0.105,
+   -0.022,
+   0.1225
+  ],
+  [
+   -0.105,
+   -0.022,
+   0.3775
+  ],
+  [
+   -0.105,
+   0.022,
+   0.1225
+  ],
+  [
+   -0.105,
+   0.022,
+   0.3775
+  ],
+  [
+   0.105,
+   -0.022,
+   0.1225
+  ],
+  [
+   0.105,
+   -0.022,
+   0.3775
+  ],
+  [
+   0.105,
+   0.022,
+   0.1225
+  ],
+  [
+   0.105,
+   0.022,
+   0.3775
+  ]
+ ],
+ "note": "clip on the board's top edge, printed side towards flange +y, tab gripped in its middle; plate 190 mm square, 5.0 mm thick (guess for the pose generator; the solver estimates T_flange_board)"
+}

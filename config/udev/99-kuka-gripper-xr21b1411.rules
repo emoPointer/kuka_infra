@@ -1,0 +1,5 @@
+# Robotiq 2F-85 on the UGREEN CM393 USB-RS485 adapter (Exar XR21B1411, in-kernel xr_serial -> /dev/ttyUSB*).
+# robotiq_2f.py opens the tty and switches the chip to RS-485 half duplex with vendor requests on the usbfs node
+# (/dev/bus/usb/BBB/DDD), so both nodes must be writable by the user that runs fri_imp / robotiq_2f.py.
+SUBSYSTEM=="usb", ATTR{idVendor}=="04e2", ATTR{idProduct}=="1411", MODE="0666"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="04e2", ATTRS{idProduct}=="1411", MODE="0666"

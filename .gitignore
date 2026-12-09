@@ -1,0 +1,15 @@
+# outputs of the tools (logs, captures, recordings): $KUKA_OUT, default outputs/
+outputs/
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+# large recordings never go into git
+*.mp4
+*.csv
+*.npz
+!kuka_infra/data/dynamics/guard_points.npz

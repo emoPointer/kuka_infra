@@ -1,0 +1,69 @@
+# kuka_infra package metadata: dependencies, optional extras, console scripts, test and lint settings.
+# Install: pip install --no-deps -e . on the robot PC (docs/setup.md); pip install -e ".[dev]" for the tests.
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kuka_infra"
+version = "1.0.0"
+description = "Real-robot infrastructure of the KUKA LBR iiwa 7 R800 + Robotiq 2F-85 cell: FRI joint-impedance controller and safety guard, gripper, RealSense cameras, calibration, identification and policy deployment."
+readme = "README.md"
+requires-python = ">=3.8"
+# The robot PC's client environment pins numpy 1.17.4 (with OpenCV 4.2 and pyrealsense2 2.55); keep the code compatible.
+dependencies = ["numpy>=1.17"]
+
+[project.optional-dependencies]
+# pyfri (FRI 1.16 client bindings) is built from source into the FRI environment: docs/setup.md
+fri = ["pyserial>=3.4"]
+gripper = ["pyserial>=3.4"]
+cameras = ["pyrealsense2>=2.55", "opencv-contrib-python>=4.2", "pillow"]
+identification = ["scipy>=1.10", "matplotlib"]
+calibration = ["opencv-contrib-python>=4.10",  # offline solve; the 4.2 on the robot only records
+                "scipy>=1.10", "trimesh", "shapely"]
+dev = ["pytest", "scipy>=1.10", "opencv-contrib-python-headless>=4.10", "pyserial>=3.4", "pillow", "mujoco", "trimesh"]
+
+[project.scripts]
+# controller and motion (FRI environment)
+fri_imp = "kuka_infra.fri.impedance:main"
+fri_move = "kuka_infra.fri.move:main"
+fri_teach = "kuka_infra.fri.teach:main"
+fri_monitor = "kuka_infra.fri.monitor:main"
+# gripper
+robotiq_2f = "kuka_infra.gripper.robotiq_2f:main"
+gripper_sweep = "kuka_infra.gripper.sweep:main"
+# cameras
+rs_view = "kuka_infra.cameras.view:main"
+rs_lock = "kuka_infra.cameras.lock:main"
+rs_snapshot = "kuka_infra.cameras.snapshot:main"
+rs_capture = "kuka_infra.cameras.record:main"
+rs_align = "kuka_infra.cameras.align:main"
+# calibration and identification on the robot (record); offline fits run as python -m kuka_infra....
+hand_eye_record = "kuka_infra.calibration.record:main"
+pose_snapshot = "kuka_infra.calibration.pose_snapshot:main"
+fri_payload_capture = "kuka_infra.identification.payload_capture:main"
+fri_excite = "kuka_infra.identification.excite:main"
+fri_friction = "kuka_infra.identification.friction:main"
+fri_delay = "kuka_infra.identification.delay:main"
+# deployment
+deploy_policy = "kuka_infra.deploy.run:main"
+kuka_services = "kuka_infra.deploy.services:main"
+policy_services = "kuka_infra.deploy.policies:main"
+placement_view = "kuka_infra.deploy.placement_view:main"
+# stand-ins for tests without the robot
+fake_kuka = "kuka_infra.testing.fake_kuka:main"
+fake_policy_server = "kuka_infra.testing.fake_policy_server:main"
+
+[tool.setuptools.packages.find]
+include = ["kuka_infra*"]
+
+[tool.setuptools.package-data]
+kuka_infra = ["data/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py38"

@@ -1,0 +1,20 @@
+{
+  "squares_x": 7,
+  "squares_y": 7,
+  "square_length": 0.025,
+  "marker_length": 0.018,
+  "dictionary": "DICT_4X4_50",
+  "marker_ids": [
+    0,
+    23
+  ],
+  "legacy_pattern": false,
+  "length_unit": "meter",
+  "page": "A4 portrait 210 x 297 mm, board centred",
+  "board_size_mm": [
+    175.0,
+    175.0
+  ],
+  "generated_with": "scripts/make_charuco_board.py, OpenCV 4.14.0",
+  "note": "Nominal sizes. Measure the print and use the measured square/marker lengths."
+}

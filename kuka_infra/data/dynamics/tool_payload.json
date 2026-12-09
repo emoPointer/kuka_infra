@@ -1,0 +1,23 @@
+{
+  "mass_kg": 1.1195,
+  "com_flange_m": [
+    -0.0057,
+    -0.0013,
+    0.0849
+  ],
+  "mass_sigma_kg": 0.0076,
+  "com_sigma_m": [
+    0.0028,
+    0.0033,
+    0.0065
+  ],
+  "residual_rms_nm": 0.243,
+  "frame": "iiwa_link_flange (Sunrise getFlange, media flange included)",
+  "tool": "Robotiq coupling + 2F-85 (fingers as during capture) + D405 mount v2 + D405 + cables",
+  "method": "payload_id.fit_external, no offsets: cabinet external torque at rest (Sunrise 'No tool attached'), 34 static samples (15 suggested poses + 19 on the way); a fit on the 15 suggested poses predicts the other 19 with 0.22 Nm rms",
+  "samples": [
+    "logs/payload_samples_20261028_232945.csv",
+    "logs/payload_samples_20261028_231930.csv"
+  ],
+  "date": "2026-10-29"
+}
