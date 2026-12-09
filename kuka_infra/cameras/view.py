@@ -14,7 +14,7 @@ Default: one OpenCV window per camera on the local display (q or Esc in a window
 --web: MJPEG over HTTP instead, page http://<robot PC>:<port>/, stream /stream/<serial>,
 single frame /snapshot/<serial>.jpg (slower: every frame is JPEG-encoded and sent).
 
-Run (system python3 with pyrealsense2), from an ssh shell on the robot PC's screen :1:
+Run from an ssh shell on the robot PC's screen :1:
 DISPLAY=:1 XAUTHORITY=/run/user/$(id -u)/gdm/Xauthority rs_view
 """
 import argparse

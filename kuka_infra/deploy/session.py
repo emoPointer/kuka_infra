@@ -1,4 +1,4 @@
-"""The episode machinery of a real-robot policy run, used by deploy_policy (run.py) (system python3: numpy, stdlib).
+"""The episode machinery of a real-robot policy run, used by deploy_policy (run.py) (numpy, standard library).
 
   Keys                 single key presses (no Enter) from the terminal and the placement window
   policy_state         RobotState -> the training state (17): joints, TCP xyz, rot6d (columns 0, 1 of R), closure

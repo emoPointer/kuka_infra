@@ -1,4 +1,4 @@
-"""Rigid-body dynamics of the iiwa 7 R800 with its tool, for identification and control (numpy only, Python 3.8).
+"""Rigid-body dynamics of the iiwa 7 R800 with its tool, for identification and control (numpy only).
 
 Kinematics are fri/guard.py's (lbr-stack iiwa7_r800.urdf): link k frame = joint k origin, base iiwa_link_0.
 Every link carries 10 standard inertial parameters in its own frame, about its frame origin:

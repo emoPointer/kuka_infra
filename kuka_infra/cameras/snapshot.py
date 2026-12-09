@@ -7,7 +7,7 @@ averages --frames colour frames and takes the median aligned depth. Writes to --
 <model>_color.png, <model>_depth.npy (metres, aligned to colour) and meta.json (time, serial, intrinsics, the
 settings used and the auto exposure / white balance state).
 
-Run (system python3):  rs_snapshot --out outputs/color_cal/NAME
+Run:  rs_snapshot --out outputs/color_cal/NAME
 """
 import argparse
 import json

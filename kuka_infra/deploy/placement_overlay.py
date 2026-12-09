@@ -4,7 +4,7 @@ scripts/kuka_task_regions.py samples the regions and writes them as layouts (bas
 docs/images/kuka_task_regions/layouts.json); render() draws one into any image of the sim's pinhole D455 at any 16:9
 size, given a Projector for that size. The same module draws the documentation images and, on the robot PC, the live
 D455 view while the policy gets the clean frames (deploy/placement_view.py runs this file, a copy of CLab's).
-Standalone on purpose: numpy, OpenCV and Pillow only, Python 3.8 and numpy 1.17 compatible.
+Standalone on purpose: numpy, OpenCV and Pillow only.
 
 layouts.json: {"table_z": m, "fan_m": m, "object_region": [[x, y], ...], "tasks": {task: [case, ...]}}, one case per
 mirrored layout (the current layouts have one), each {"title": str, "regions": [

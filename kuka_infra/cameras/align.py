@@ -9,7 +9,7 @@ with the reference image (a render of the CLab Gaussian scene, same K and size).
 Keys: 1..9 live weight 10..90 %, 0 live only, r reference only, e reference edges (red) on the live image,
 d |live - reference|, s save the current live frame (rectified) beside the reference, q / Esc quit.
 
-Run (system python3), from an ssh shell on the robot PC's screen :1:
+Run from an ssh shell on the robot PC's screen :1:
 DISPLAY=:1 XAUTHORITY=/run/user/1000/gdm/Xauthority rs_align \\
     --ref REF.png --k kuka_infra/data/calibration/rect_env_K.json
 """

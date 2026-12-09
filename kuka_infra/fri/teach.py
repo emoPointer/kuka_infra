@@ -35,7 +35,7 @@ the boundaries no torque is commanded; in a wall band (--band-xy outside the box
 finger band below the finger floor) the guard's wall pushes back (capped per joint); beyond the
 band, or when a point could not stop before it, the arm freezes and retreats back inside.
 
-Run (FRI environment):  fri_teach
+Run:  fri_teach
 Writes a per-cycle CSV (joints, torques, flange position in the robot base frame) and
 prints the flange bounding box of the floating phases at the end.
 """

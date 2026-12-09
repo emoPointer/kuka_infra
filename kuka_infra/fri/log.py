@@ -1,4 +1,4 @@
-"""Per-cycle logging for the FRI clients (numpy only, Python 3.8).
+"""Per-cycle logging for the FRI clients (numpy only).
 
 Rows go into preallocated numpy blocks: one row copy per cycle (~1 us), no Python list of floats growing
 for minutes (an hour of 200 Hz rows as lists is ~1 GB). Text columns (session state, phase) are stored as

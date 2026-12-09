@@ -9,7 +9,7 @@ it to yellow.
 apply_fixed() sets the stored values on a running sensor. RealSense options do not survive a power cycle, so every
 program that wants the locked look applies them after pipeline.start().
 
-Run (system python3):  rs_lock
+Run:  rs_lock
 """
 import argparse
 import json

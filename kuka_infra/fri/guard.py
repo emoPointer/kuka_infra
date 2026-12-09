@@ -24,7 +24,7 @@ Each boundary has a band outside it (band_xy, band_floor):
 The caller turns a freeze into holding the measured position at the freeze (q_cmd = anchor,
 zero extra torque). Kinematics: lbr-stack iiwa7_r800.urdf (base iiwa_link_0, flange
 iiwa_link_flange = Sunrise getFlange()). Check points: iiwa7_guard_points.npz from
-calibration/guard_points.py. Python 3.8 compatible (runs in the FRI environment).
+calibration/guard_points.py.
 """
 from collections import namedtuple
 

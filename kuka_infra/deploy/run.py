@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""deploy_policy: run one real-robot policy (policies.py) on the cell from one terminal (system python3).
+"""deploy_policy: run one real-robot policy (policies.py) on the cell from one terminal.
 
     deploy_policy --policy ssitr --task color_sort --dry-run     the policy runs on live images, the arm does not move
     deploy_policy --policy dp --task square --record [--home]

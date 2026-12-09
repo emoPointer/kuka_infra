@@ -27,7 +27,7 @@ Inside COMMANDING_ACTIVE (every activation starts at hold; a stage interrupted b
           above --stop-nm on a joint other than the tested one, or the floor guard (stopping distance included)
   done    all stages finished; the spring holds
 
-Run (FRI environment; arm first moved to the test pose, e.g. fri_move down):
+Run (arm first moved to the test pose, e.g. fri_move down):
   fri_delay
 """
 import argparse

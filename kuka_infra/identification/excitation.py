@@ -20,7 +20,7 @@ PROFILES, conservative to start with):
   joint ranges ID_RANGE_DEG and KEEP_IN (the cell's workspace): the TCP in the x/y box, the wrist in y, and
   links 5-7, the flange, the tool and the fingers inside the far arc (the D455 stands beyond it).
 check() verifies a trajectory densely (every 5 ms, with the guard's stopping-distance rule) and is what
-the FRI client (fri_excite) repeats before it plays a file. evaluate() is numpy only (Python 3.8).
+the FRI client (fri_excite) repeats before it plays a file. evaluate() is numpy only.
 
   python -m kuka_infra.identification.excitation --profile t1 --period 20 --seed 0 --out excite_t1_s0.json
   python -m kuka_infra.identification.excitation --check excite_t1_s0.json

@@ -15,7 +15,7 @@ until its number is near 0 (a few degrees off is fine).
 If a commanding session starts (Start pressed on an FRI app), the client only sends the
 cabinet's interpolated position with zero torque or wrench: release Start.
 
-Run (FRI environment):  fri_payload_capture
+Run:  fri_payload_capture
 Fit again later:  python -m kuka_infra.model.payload SAMPLES.csv
 """
 import argparse

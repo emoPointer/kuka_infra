@@ -9,7 +9,7 @@ gripper TCP position, lowest point of the tool body (may not touch the table) an
 fingertips (may touch it a little; guard assumes closed fingers), fingertip height with the fingers
 open / closed, and the nearest boundary with its margin (positive = inside).
 
-Run (FRI environment):  fri_monitor --target 0 0 0 -90 0 -90 0
+Run:  fri_monitor --target 0 0 0 -90 0 -90 0
 """
 import argparse
 import signal

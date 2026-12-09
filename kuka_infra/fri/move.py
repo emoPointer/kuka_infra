@@ -21,7 +21,7 @@ Stops (holds where it is, until Start is released) on: |external torque - tool w
 --stop-nm on any joint, |commanded - measured| above --track-deg, or the lowest point below
 z = 0 (or, from a low start, 5 mm below where it started).
 
-Run (FRI environment):  fri_move down
+Run:  fri_move down
 """
 import argparse
 import json

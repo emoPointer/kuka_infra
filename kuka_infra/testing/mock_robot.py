@@ -1,4 +1,4 @@
-"""Fake robot for offline tests of the FRI clients (no FRI, numpy only, Python 3.8): fake pyfri state / command
+"""Fake robot for offline tests of the FRI clients (no FRI, numpy only): fake pyfri state / command
 objects, a fake clock, simple plants, and a harness that walks a client through the FRI session states and times
 every callback with the real clock.
 

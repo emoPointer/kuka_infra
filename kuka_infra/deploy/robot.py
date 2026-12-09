@@ -1,6 +1,5 @@
 """The KUKA iiwa7 cell from any Python process on the robot PC: the arm through fri_imp (cabinet joint impedance)
-and the Robotiq 2F-85 gripper, numpy and the standard library only (Python 3.8, numpy >= 1.17: the system
-python3 beside pyrealsense2 and OpenCV, or fri_venv).
+and the Robotiq 2F-85 gripper, numpy and the standard library only.
 
     from kuka_infra.deploy.robot import Kuka
     with Kuka() as robot:                        # fri_imp --gripper runs (needs RUN to move)

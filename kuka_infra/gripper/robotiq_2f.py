@@ -13,8 +13,8 @@ Registers (2F-85 manual 4.x):
            position request echo, position gPO, motor current gCU (x 10 mA)
 Activation = rACT 0 then 1: the fingers close and open fully once to calibrate the stroke.
 
-Serial: pyserial when installed, otherwise a termios port (Linux), so this also runs in
-the FRI environment without pyserial.
+Serial: pyserial when installed, otherwise a termios port (Linux), so this also runs
+without pyserial.
 
 Next to the 5 ms FRI loop use GripperProcess: the Modbus I/O runs in a separate process (own GIL,
 pinned away from the FRI core), the latest status and the latest command are exchanged through

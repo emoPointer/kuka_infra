@@ -26,7 +26,7 @@ along the whole period with fri/guard.py's floor geometry) and refused if anythi
 is not --profile. The tool's weight is not commanded (position control); it is subtracted from the
 external torque for the stop check (tool_payload.json).
 
-Run (FRI environment):  fri_excite kuka_infra/data/dynamics/excite_t1_s0.json
+Run:  fri_excite kuka_infra/data/dynamics/excite_t1_s0.json
 Writes a per-cycle CSV (also while monitoring): t, fri_time (cabinet timestamp), session, phase, traj_t,
 rate, q, qcmd, qipo, tau (measured), ext, taucmd (cabinet's commanded torque).
 """

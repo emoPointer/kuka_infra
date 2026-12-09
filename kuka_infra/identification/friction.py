@@ -61,7 +61,7 @@ Inside COMMANDING_ACTIVE (every activation starts at hold; a stage interrupted b
   done    all stages finished; the spring holds
 identification/dynamics_fit.py friction fits the logs (Coulomb, viscous, position-dependent residual, breakaway).
 
-Run (FRI environment; arm first moved to the test pose, e.g. fri_move down):
+Run (arm first moved to the test pose, e.g. fri_move down):
   fri_friction --joint 7
   fri_friction --joints 1,2,3,4,5,6,7
 The held-joint torque check runs on a ~25 ms low-pass (as fri_delay): a slip's inertial reaction on a

@@ -1,4 +1,4 @@
-"""Tool payload (mass, centre of mass) from static FRI samples (numpy only, Python 3.8).
+"""Tool payload (mass, centre of mass) from static FRI samples (numpy only).
 
 Sunrise runs with "No tool attached", so with the arm at rest the cabinet's external-torque
 estimate is the weight of the tool: tau_ext = J_c^T (m g), the torque the environment applies,

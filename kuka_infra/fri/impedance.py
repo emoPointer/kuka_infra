@@ -1,5 +1,5 @@
 """The cell's controller: TCP targets through the cabinet's joint impedance, one FRI client at 200 Hz (NumPy, pyfri,
-Python 3.8). Command `fri_imp`.
+Python). Command `fri_imp`.
 
 Cabinet side: DrakeFRITorqueDriver (java/), a PositionHold in JointImpedanceControlMode, K = 1000, 1000, 1000, 500, 500,
 500, 500 Nm/rad, damping ratio 1, gravity compensation of the bare links, FRI joint TORQUE overlay, 5 ms. This client

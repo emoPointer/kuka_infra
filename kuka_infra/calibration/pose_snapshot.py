@@ -6,7 +6,7 @@ camera poses from the hand-eye results, all in the robot base frame, written to 
 Uses fri_monitor.MonitorClient, so it never moves the robot (a commanding session only gets the cabinet's
 own interpolated position back). Needs an FRI app running on the cabinet (DrakeFRI*Driver).
 
-Run (FRI environment):  pose_snapshot --out outputs/poses/NAME.json
+Run:  pose_snapshot --out outputs/poses/NAME.json
 """
 import argparse
 import json

@@ -1,4 +1,4 @@
-"""Joint-impedance TCP trajectory for the cabinet's spring, NumPy only, Python 3.8; no hardware or I/O.
+"""Joint-impedance TCP trajectory for the cabinet's spring, NumPy only; no hardware or I/O.
 
 Also owns the TCP kinematics the controller uses (tcp_pose, jacobian; frames from guard.link_frames)
 and tool_weight, the joint torque of the tool's weight (fed forward by the client).

@@ -1,5 +1,5 @@
 """Configuration of the impedance controller (fri_imp): every gain, limit, workspace bound and port in one place
-(numpy only, Python 3.8).
+(numpy only).
 
 DEFAULT holds the values; `fri_imp --config FILE.json` overrides any of them without editing code (load(); nested
 dicts are merged, unknown keys are refused). The floor checks (tool body, fingers, flange, links 2-7) cannot be

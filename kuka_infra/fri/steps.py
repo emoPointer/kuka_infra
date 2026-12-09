@@ -1,4 +1,4 @@
-"""Scripted TCP targets for the OSC sim-vs-real comparison (numpy only, Python 3.8).
+"""Scripted TCP targets for the OSC sim-vs-real comparison (numpy only).
 
 fri_imp runs it with `--steps` (time from the first RUN cycle, on the cabinet's clock);
 the simulations replay the same schedule from the logged start. From wherever the OSC starts:

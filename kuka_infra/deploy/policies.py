@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The real-robot policies of the KUKA cell and their servers (system python3, standard library).
+"""The real-robot policies of the KUKA cell and their servers (standard library).
 
 Each SPECS entry says how to start one policy server exactly as in the simulator evaluation (same script, arguments
 and environment variables) and how deploy_policy calls it (steps per call, actions run per call). Weights, code copies

@@ -1,4 +1,4 @@
-"""fri.guard.WorkspaceGuard with a vectorised _checks() (numpy only, Python 3.8).
+"""fri.guard.WorkspaceGuard with a vectorised _checks() (numpy only).
 
 Same boundaries, same results (tests/test_guard_fast.py compares update / reset / retreat_step /
 check_path with the original on random states, inside and outside, to 1e-12), 2.5x faster: the original

@@ -1,4 +1,4 @@
-"""The cell's two RealSense colour cameras as the policy sees them (system python3: pyrealsense2, OpenCV,
+"""The cell's two RealSense colour cameras as the policy sees them (pyrealsense2, OpenCV,
 numpy >= 1.17).
 
     from kuka_infra.cameras.stream import Cameras

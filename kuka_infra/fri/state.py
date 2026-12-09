@@ -1,4 +1,4 @@
-"""FRI client state over UDP, latest wins (standard library only, Python 3.8): the counterpart of fri/targets.py.
+"""FRI client state over UDP, latest wins (standard library only): the counterpart of fri/targets.py.
 
 fri_imp publishes one datagram per FRI cycle (200 Hz, also while monitoring) to a fixed address on the
 robot PC; a policy or teleoperation process reads the newest with StateReceiver.poll(), which never blocks and

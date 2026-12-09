@@ -1,4 +1,4 @@
-"""TCP pose math and the rate-limited setpoint the impedance controller tracks (numpy only, Python 3.8).
+"""TCP pose math and the rate-limited setpoint the impedance controller tracks (numpy only).
 
   rotvec / rotation        rotation vector <-> rotation matrix (accurate near 0 and near pi)
   quat_to_rot / rot_to_quat  unit quaternion (w, x, y, z) <-> rotation matrix

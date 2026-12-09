@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live D455 view with a task's placement regions, for setting the scene on the real table (system python3).
+"""Live D455 view with a task's placement regions, for setting the scene on the real table.
 
 The regions are those of the sim's resets (CLab scripts/kuka_task_regions.py -> placement_layouts.json, drawn by
 placement_overlay.py; both come from CLab, test_robot_client.py compares the layouts with CLAB_ROOT set): object-centre areas, yaw fans,

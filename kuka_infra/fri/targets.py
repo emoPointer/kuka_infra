@@ -1,4 +1,4 @@
-"""TCP pose targets over UDP, latest wins (standard library only, Python 3.8).
+"""TCP pose targets over UDP, latest wins (standard library only).
 
 An external process (policy, teleoperation, script; same PC or another one) sends TCP pose targets; the FRI
 client polls without ever blocking: every cycle it drains whatever datagrams arrived and keeps the newest

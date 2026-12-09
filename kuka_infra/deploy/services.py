@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One terminal for a deploy_policy run: starts what it needs and stops it again (system python3, standard library).
+"""One terminal for a deploy_policy run: starts what it needs and stops it again (standard library).
 
 Every service runs in its own session with its output in a log file (--out/services), never on a pipe:
   - Ctrl+C in the terminal, deploy_policy's stop of an episode, reaches only deploy_policy;
@@ -29,7 +29,7 @@ from pathlib import Path
 from kuka_infra import paths
 
 ROOT = paths.ROOT
-FRI_BIN = paths.FRI_ENV / "bin"  # fri_imp, fri_move (and fake_kuka) of the Python 3.8 + pyfri environment
+FRI_BIN = paths.FRI_ENV / "bin"  # fri_imp, fri_move (and fake_kuka) of the environment with pyfri
 GPU = os.environ.get("KUKA_GPU", "1")  # GPU of the policy servers (on the robot PC GPU 0 drives the display)
 FLUXVLA = ROOT / "FluxVLA"
 SERVER_PYTHON = ROOT / "envs" / "fluxvla-kuka" / "bin" / "python"
