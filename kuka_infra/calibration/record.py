@@ -5,9 +5,9 @@ with calibration/solve.py).
   eye_in_hand: D405 on the wrist, ChArUco board lying still on the table
   eye_to_hand: D455 fixed in the cell, board held by the gripper (board_mount_clip.json)
 
-The FRI client (this process, FRI environment, pinned to CPU 2 by fri/rt.py) only reads joints
-and, in --tour mode, moves; the camera runs in a separate process (calibration/camera_process.py under the
-system python3 with pyrealsense2 / OpenCV, pinned away from CPUs 2/3) so image work never delays
+The FRI client (this process, pinned to CPU 2 by fri/rt.py) only reads joints
+and, in --tour mode, moves; the camera runs in a separate process (calibration/camera_process.py, --camera-python,
+pinned away from CPUs 2/3) so image work never delays
 the 5 ms cycle.
 
 A sample is taken once every joint has stayed within --still-deg for --window s: the camera saves
@@ -41,7 +41,7 @@ Modes
     --track-deg, a floor point below z = 0 (--box: the TCP out of the box). After releasing Start the cabinet may first
     drive back to where the app started; then wait for PLANNED again and press Start again.
 
-Run (FRI environment), e.g.:
+Run, e.g.:
   hand_eye_record eye_in_hand --out outputs/hand_eye/wrist1
   hand_eye_record eye_in_hand --out outputs/hand_eye/wrist1 --tour outputs/hand_eye/wrist1/poses.json
   hand_eye_record eye_in_hand --out outputs/hand_eye/wrist1 --teach
@@ -55,6 +55,7 @@ import os
 import select
 import signal
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -652,7 +653,8 @@ def main():
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--depth", action="store_true", help="also save depth frames")
     ap.add_argument("--show", action="store_true", help="camera preview window (needs DISPLAY)")
-    ap.add_argument("--camera-python", default="/usr/bin/python3")
+    ap.add_argument("--camera-python", default=sys.executable,
+                    help="Python of the camera process (pyrealsense2, OpenCV, kuka_infra); default this one")
     ap.add_argument("--window", type=float, default=1.0, help="still this long before a frame [s]")
     ap.add_argument("--settle", type=float, default=0.3, help="and this long after it [s]")
     ap.add_argument("--still-deg", type=float, default=0.02)

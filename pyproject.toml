@@ -1,5 +1,8 @@
-# kuka_infra package metadata: dependencies, optional extras, console scripts, test and lint settings.
-# Install: pip install --no-deps -e . on the robot PC (docs/setup.md); pip install -e ".[dev]" for the tests.
+# kuka_infra package metadata for uv: Python version, dependencies per role (extras), dev group, console scripts,
+# test and lint settings. Roles and setup: docs/setup.md.
+#   uv sync --extra robot --extra fri       robot PC (deployment client, cameras, gripper, fri_imp; pyfri see docs)
+#   uv sync --extra offline                 calibration solve, identification fits
+#   uv run pytest                           offline tests (the dev group installs everything they need)
 [build-system]
 requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
@@ -9,22 +12,40 @@ name = "kuka_infra"
 version = "1.0.0"
 description = "Real-robot infrastructure of the KUKA LBR iiwa 7 R800 + Robotiq 2F-85 cell: FRI joint-impedance controller and safety guard, gripper, RealSense cameras, calibration, identification and policy deployment."
 readme = "README.md"
-requires-python = ">=3.8"
-# The robot PC's client environment pins numpy 1.17.4 (with OpenCV 4.2 and pyrealsense2 2.55); keep the code compatible.
-dependencies = ["numpy>=1.17"]
+# 3.11: the newest CPython with wheels of pyrealsense2 2.55.1, the SDK the cameras' firmware (5.16) is run with
+requires-python = ">=3.11,<3.12"
+dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
-# pyfri (FRI 1.16 client bindings) is built from source into the FRI environment: docs/setup.md
-fri = ["pyserial>=3.4"]
-gripper = ["pyserial>=3.4"]
-cameras = ["pyrealsense2>=2.55", "opencv-contrib-python>=4.2", "pillow"]
-identification = ["scipy>=1.10", "matplotlib"]
-calibration = ["opencv-contrib-python>=4.10",  # offline solve; the 4.2 on the robot only records
-                "scipy>=1.10", "trimesh", "shapely"]
-dev = ["pytest", "scipy>=1.10", "opencv-contrib-python-headless>=4.10", "pyserial>=3.4", "pillow", "mujoco", "trimesh"]
+# robot PC: deploy_policy, services, cameras, gripper, placement view
+robot = [
+    "opencv-python>=4.10,<5",       # includes cv2.aruco; GUI windows for rs_view / placement_view
+    "pyrealsense2==2.55.1.6486",
+    "pyserial>=3.5",
+    "pillow>=10",
+]
+# robot PC: fri_imp, fri_move, fri_teach, identification runs. pyfri (FRI 1.16 client) is built from source and
+# installed into the same environment: docs/setup.md "pyfri"
+fri = []
+# offline: hand-eye solve, board / guard geometry, identification fits and plots
+offline = [
+    "opencv-python>=4.10,<5",
+    "scipy>=1.11",
+    "matplotlib>=3.7",
+    "trimesh>=4",
+    "shapely>=2",
+]
+
+[dependency-groups]
+dev = [
+    "kuka_infra[robot,offline]",
+    "pytest>=8",
+    "mujoco>=3.2",                  # independent reference model in the dynamics / guard tests
+    "ruff>=0.6",
+]
 
 [project.scripts]
-# controller and motion (FRI environment)
+# controller and motion (fri)
 fri_imp = "kuka_infra.fri.impedance:main"
 fri_move = "kuka_infra.fri.move:main"
 fri_teach = "kuka_infra.fri.teach:main"
@@ -38,7 +59,7 @@ rs_lock = "kuka_infra.cameras.lock:main"
 rs_snapshot = "kuka_infra.cameras.snapshot:main"
 rs_capture = "kuka_infra.cameras.record:main"
 rs_align = "kuka_infra.cameras.align:main"
-# calibration and identification on the robot (record); offline fits run as python -m kuka_infra....
+# calibration and identification runs on the robot; offline fits run as python -m kuka_infra....
 hand_eye_record = "kuka_infra.calibration.record:main"
 pose_snapshot = "kuka_infra.calibration.pose_snapshot:main"
 fri_payload_capture = "kuka_infra.identification.payload_capture:main"
@@ -66,4 +87,4 @@ addopts = "-p no:cacheprovider"
 
 [tool.ruff]
 line-length = 120
-target-version = "py38"
+target-version = "py311"

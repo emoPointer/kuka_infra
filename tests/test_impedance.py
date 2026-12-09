@@ -1,10 +1,9 @@
 """The impedance controller (fri/impedance.py, impedance_core.py) on the mock plant: trajectory and safety contracts,
-Python 3.8 grammar and callback timing. testing.mock_robot supplies sessions, measurements, packets and timing; no
+and callback timing. testing.mock_robot supplies sessions, measurements, packets and timing; no
 real pyfri or network.
 
     pytest -q tests/test_impedance.py
 """
-import ast
 import json
 import types
 from pathlib import Path
@@ -18,7 +17,6 @@ from kuka_infra.fri import impedance as fri_imp  # noqa: I001 (after the mock)
 from kuka_infra.fri import config
 from kuka_infra.fri import steps as fri_steps
 from kuka_infra.fri import targets as target_protocol
-from kuka_infra.fri import impedance_core
 from kuka_infra.fri.impedance_core import ImpCore
 from kuka_infra.fri.setpoint import rot_to_quat, rotation, rotvec
 from kuka_infra.fri.guard import Q_LIMIT, link_frames
@@ -434,9 +432,7 @@ def test_bad_impedance_configuration_is_rejected(over):
         config.load(impedance=over)
 
 
-def test_python38_syntax_and_custom_tcp(make):
-    for module in (impedance_core, fri_imp):
-        ast.parse(Path(module.__file__).read_text(), feature_version=(3, 8))
+def test_custom_tcp(make):
     h = make(tcp=[0.01, 0.02, 0.17])
     p, R = start(h)
     h.targets.set(p + [0.02, 0, 0], rot_to_quat(R))

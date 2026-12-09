@@ -10,7 +10,6 @@ No FRI/hardware modules are imported. Requires numpy, scipy and pytest.
 
 import csv
 import shutil
-import sys
 import tempfile
 from dataclasses import replace
 from pathlib import Path
@@ -22,7 +21,6 @@ from scipy.integrate import solve_ivp
 from kuka_infra import paths
 from kuka_infra.identification import armature_fit as af
 
-pytestmark = pytest.mark.skipif(sys.version_info < (3, 10), reason="offline tool, Python >= 3.10")
 
 
 POSE = np.deg2rad([20, 28, -20, -103, 16, 59, -9])

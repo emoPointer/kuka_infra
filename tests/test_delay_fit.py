@@ -8,7 +8,6 @@ import csv
 import json
 import os
 import shutil
-import sys
 import tempfile
 from dataclasses import replace
 from pathlib import Path
@@ -18,7 +17,6 @@ import pytest
 
 from kuka_infra.identification import delay_fit as fit
 
-pytestmark = pytest.mark.skipif(sys.version_info < (3, 10), reason="offline tool, Python >= 3.10")
 
 
 OUT = Path(tempfile.gettempdir()) / ("kuka_infra_delay_fit_%d" % os.getpid())
