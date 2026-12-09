@@ -1,5 +1,5 @@
 """Shared pieces of the hand-eye tools: ChArUco board model, RealSense distortion, rigid transforms,
-dataset files. numpy only (Python 3.8); OpenCV is imported only by the detection helpers.
+dataset files. numpy only; OpenCV is imported only by the detection helpers.
 
 Distortion. RealSense colour streams report "inverse Brown-Conrady" coefficients (k1 k2 p1 p2 k3).
 Despite the name, librealsense 2.55 treats them as a FORWARD model: rs2_project_point_to_pixel
@@ -57,37 +57,18 @@ def board_geometry(spec, print_scale=None):
 
 
 def charuco_detector(spec):
-    """Function gray image -> (corner ids, Nx2 pixel corners) for this board, OpenCV 4.2 or >= 4.7."""
+    """Function gray image -> (corner ids, Nx2 pixel corners) for this board (cv2.aruco.CharucoDetector)."""
     import cv2
     aruco = cv2.aruco
     dictionary = aruco.getPredefinedDictionary(getattr(aruco, spec["dictionary"]))
-    sx, sy, sq, mk = spec["squares_x"], spec["squares_y"], spec["square_length"], spec["marker_length"]
-    if hasattr(aruco, "CharucoDetector"):
-        board = aruco.CharucoBoard((sx, sy), sq, mk, dictionary)
-        board.setLegacyPattern(bool(spec.get("legacy_pattern", False)))
-        detector = aruco.CharucoDetector(board)
+    board = aruco.CharucoBoard((spec["squares_x"], spec["squares_y"]), spec["square_length"], spec["marker_length"],
+                               dictionary)
+    board.setLegacyPattern(bool(spec.get("legacy_pattern", False)))
+    detector = aruco.CharucoDetector(board)
 
-        def detect(gray):
-            corners, ids, _, _ = detector.detectBoard(gray)
-            return _pack(ids, corners)
-    else:  # OpenCV 4.2 (the robot PC's system python): same pattern for an odd number of rows
-        if sy % 2 == 0 and not spec.get("legacy_pattern", False):
-            raise ValueError("OpenCV < 4.6 draws even-row boards in the legacy pattern")
-        board = aruco.CharucoBoard_create(sx, sy, sq, mk, dictionary)
-        params = aruco.DetectorParameters_create()
-
-        def detect(gray):
-            markers, marker_ids, _ = aruco.detectMarkers(gray, dictionary, parameters=params)
-            if marker_ids is None or len(marker_ids) == 0:
-                return _pack(None, None)
-            _, corners, ids = aruco.interpolateCornersCharuco(markers, marker_ids, gray, board)
-            if ids is None or len(ids) == 0:
-                return _pack(None, None)
-            # OpenCV < 4.6 numbers the corner rows from the board's bottom edge (its y axis points up);
-            # renumber them as >= 4.7 does (same pixels, checked with 4.2 against 4.14)
-            ids = np.asarray(ids, dtype=int).ravel()
-            ids = (sy - 2 - ids // (sx - 1)) * (sx - 1) + ids % (sx - 1)
-            return _pack(ids, corners)
+    def detect(gray):
+        corners, ids, _, _ = detector.detectBoard(gray)
+        return _pack(ids, corners)
     return detect
 
 

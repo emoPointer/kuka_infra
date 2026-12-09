@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Camera process of hand_eye_record: streams one RealSense camera and saves a frame on request.
 
-Runs under the robot PC's system python3 (pyrealsense2, OpenCV 4.2), in its own process so
-image work never touches the FRI client's GIL, and pinned away from CPUs 2/3 (the FRI core, rt_core).
+Runs in its own process (pyrealsense2, OpenCV; --camera-python of hand_eye_record) so
+image work never touches the FRI client's GIL, and pinned away from CPUs 2/3 (the FRI core, fri/rt.py).
 The camera is found by product name (--model D405 / D455), never by serial: cameras get swapped;
 exactly one camera of that model must be connected, D435s are never opened.
 
